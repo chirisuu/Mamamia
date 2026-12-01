@@ -9,8 +9,8 @@ cuando vuelve la conexión. Moneda: soles peruanos (S/).
 
 ## Cómo usarlo
 
-Abre la URL publicada, toca **Crear cuenta** y listo. En otro dispositivo, **Ingresar**
-con el mismo correo y ves lo mismo.
+Abre **https://finanzas.nightside.vip**, toca **Crear cuenta** y listo. En otro
+dispositivo, **Ingresar** con el mismo correo y ves lo mismo.
 
 La primera vez verás la app vacía. Ve a **Ajustes → Cargar datos de ejemplo** para ver
 cómo funciona todo con datos de mentira, y luego **Borrar todo** cuando quieras empezar
@@ -18,17 +18,14 @@ con los tuyos (ojo: ambas cosas cambian los datos de tu cuenta en todos tus disp
 
 ### Si ya usabas Mamamía antes de las cuentas
 
-Tus datos de antes están en el navegador donde los cargaste, no en la nube. Para pasarlos a
-tu cuenta:
+La versión anterior vivía en `chirisuu.github.io/Mamamia/` y guardaba todo en el navegador.
+Esa dirección ya no está publicada. Si tienes la copia que exportaste desde ahí
+(**Exportar copia (.json)**), entra a tu cuenta y cárgala en **Ajustes → Restaurar desde
+archivo**: queda en tu cuenta y no hay que volver a anotar nada.
 
-1. Abre la app **en ese mismo navegador y dispositivo** y **en la misma dirección** que
-   usabas (cada dirección web tiene su propio almacenamiento: los datos de
-   `chirisuu.github.io/Mamamia/` no se ven desde otro dominio).
-2. Crea tu cuenta o ingresa. La app detecta los datos y te ofrece **Subir a mi cuenta**.
-3. Si dijiste «Ahora no», está en **Ajustes → Subir mis datos de este navegador**.
-
-Por si acaso, antes puedes bajar un respaldo en **Ajustes → Exportar copia (.json)** y, si
-algo falla, cargarlo después de ingresar con **Restaurar desde archivo**.
+Si algún navegador todavía tiene datos de la versión vieja guardados en la misma dirección
+que la app, la app los detecta al entrar y ofrece **Subir a mi cuenta** (también en
+**Ajustes → Subir mis datos de este navegador**).
 
 ### Instalarla en el móvil
 
@@ -158,8 +155,18 @@ defecto en lugar de perder lo que ya traía.
   (**Authentication → Users**). Si algún día se configura un SMTP, se puede activar
   `enable_confirmations`.
 - La única URL permitida para volver de los enlaces de correo es `finanzas.nightside.vip`.
-  El ingreso con contraseña funciona desde cualquier dirección (también desde
-  `chirisuu.github.io/Mamamia/` mientras se pasan los datos de antes, o en local).
+  El ingreso con contraseña funciona desde cualquier dirección (también en local).
+
+### Publicación (Vercel)
+
+- Proyecto `mamamia` en Vercel (scope `free-lalo`), con el dominio `finanzas.nightside.vip`.
+  En Cloudflare, `finanzas` es un CNAME a `cname.vercel-dns.com` en «solo DNS» (nube gris),
+  igual que `fit` para NightFit. GitHub Pages está apagado.
+- `.vercelignore` deja subir solo `index.html`, `sw.js`, `manifest.webmanifest`,
+  `icon-512.png` y `vercel.json` (encabezados de seguridad y `sw.js` sin caché).
+- Vercel todavía no está conectado al repo: para publicar un cambio, desde esta carpeta,
+  `vercel deploy --prod --scope free-lalo`. Si se conecta (**Settings → Git** en Vercel),
+  cada push a `main` se publica solo.
 - `index.html` trae una política CSP: si agregas otro dominio (una API, un CDN), súmalo ahí.
 - En el plan gratis, Supabase **pausa el proyecto tras 7 días sin uso**. Los datos no se
   pierden; se reactiva desde el panel.
