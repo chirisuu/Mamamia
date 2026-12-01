@@ -43,6 +43,9 @@ self.addEventListener("fetch", (e) => {
   }
 
   if (url.origin !== self.location.origin) return;
+  // Solo la página y los archivos fijos de la app; nada más del mismo origen pasa por la caché.
+  const esApp = req.mode === "navigate" || APP.some((u) => new URL(u, self.location).pathname === url.pathname);
+  if (!esApp) return;
 
   // La app: primero la red (para tener siempre la última versión) y, sin conexión, la caché.
   e.respondWith((async () => {

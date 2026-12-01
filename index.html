@@ -6,6 +6,7 @@
 <title>Mamamía — Finanzas personales</title>
 <meta name="description" content="Control de ingresos, gastos, deudas, suscripciones y ahorro, con gráficos y consejos financieros.">
 <meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://cjouqmrdajltjqupvrgm.supabase.co https://api.anthropic.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="theme-color" content="#f4f4f1" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0d0d0d" media="(prefers-color-scheme: dark)">
 <meta name="mobile-web-app-capable" content="yes">
@@ -433,7 +434,39 @@ function migrar(datos) {
     if (!Array.isArray(out[k])) out[k] = base[k];
   }
   if (!out.presupuestos || typeof out.presupuestos !== "object") out.presupuestos = {};
+  sanear(out);
   return out;
+}
+
+/* Los ids y colores se pintan dentro de atributos HTML sin escapar. Un archivo
+   importado de otra parte podría traer ahí comillas o código, y ahora eso se
+   sincroniza a la nube, así que se limpian al cargar cualquier estado. La
+   limpieza es determinista: un mismo id da siempre el mismo resultado, de modo
+   que las referencias entre secciones (categoriaId, presupuestos) no se rompen. */
+const ID_OK = /^[A-Za-z0-9_-]{1,64}$/;
+const COLOR_OK = /^#[0-9a-fA-F]{3,8}$/;
+function limpiarId(v) {
+  const s = String(v ?? "");
+  return ID_OK.test(s) ? s : (s.replace(/[^A-Za-z0-9_-]/g, "").slice(0, 64) || uid());
+}
+function sanear(e) {
+  for (const k of ["categorias", "movimientos", "deudas", "prestamos", "suscripciones", "cuentas", "metas"]) {
+    e[k] = e[k].filter((x) => x && typeof x === "object");
+    for (const x of e[k]) {
+      x.id = limpiarId(x.id);
+      for (const sub of ["aportes", "cobros"]) {
+        if (Array.isArray(x[sub])) {
+          x[sub] = x[sub].filter((y) => y && typeof y === "object");
+          for (const y of x[sub]) y.id = limpiarId(y.id);
+        }
+      }
+    }
+  }
+  for (const c of e.categorias) if (!COLOR_OK.test(String(c.color))) c.color = "#8a8f98";
+  for (const m of e.movimientos) if (m.categoriaId != null) m.categoriaId = limpiarId(m.categoriaId);
+  const p = {};
+  for (const [k, v] of Object.entries(e.presupuestos)) p[limpiarId(k)] = v;
+  e.presupuestos = p;
 }
 
 /* Desde que hay cuentas, `CLAVE` ("mamamia.v1") es solo el almacén de ANTES de
@@ -3126,7 +3159,7 @@ function ofrecerSubida(legado = datosLegados()) {
   const cuentaConDatos = tieneContenido(S);
   dlgNube.innerHTML = `
     <div class="dlg-cab"><h2>Subir mis datos de este navegador</h2>
-      <p class="sub">Este navegador tiene datos de Mamamía de antes de las cuentas:</p></div>
+      <p class="sub">Este navegador tiene datos de Mamamía de antes de las cuentas. Súbelos solo si son tuyos:</p></div>
     <div class="dlg">
       <div class="nota" style="border-left-color:var(--s1)">${resumenDatos(legado)}</div>
       ${cuentaConDatos
@@ -3311,7 +3344,16 @@ async function entrar(user) {
   if (!user) return pintarAuth("ingresar");
   const cache = leerCache();
   const mismaCuenta = cache?.uid === user.id;
-  if (cache && !mismaCuenta) localStorage.removeItem(CLAVE_NUBE);   // copia de otra cuenta: no se mezcla
+  if (cache && !mismaCuenta) {
+    // Copia de otra cuenta: no se mezcla. Si tenía cambios sin subir, se avisa antes de tirarlos.
+    if (cache.sucio && !confirm(`Este navegador tiene cambios sin subir de otra cuenta (${cache.email || "sin correo"}). Si entras con esta, se descartan. ¿Seguir?`)) {
+      try { await sb.auth.signOut({ scope: "local" }); } catch { /* sin red */ }
+      return pintarAuth("ingresar", "Ingresa con esa otra cuenta para subir sus cambios.", cache.email || "");
+    }
+    localStorage.removeItem(CLAVE_NUBE);
+  }
+  // La clave de API pertenece a quien la pegó: no pasa a otra cuenta en este navegador.
+  if (!mismaCuenta) localStorage.removeItem(CLAVE_APIKEY);
   nube.usuario = { id: user.id, email: user.email };
   nube.conflicto = false;
   nube.vencida = false;

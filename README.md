@@ -157,8 +157,10 @@ defecto en lugar de perder lo que ya traía.
   quien sea del equipo: a los demás se les cambia desde el panel de Supabase
   (**Authentication → Users**). Si algún día se configura un SMTP, se puede activar
   `enable_confirmations`.
-- URLs permitidas para volver de los enlaces de correo: `finanzas.nightside.vip`,
-  `chirisuu.github.io/Mamamia/` y `localhost:8080` / `127.0.0.1:8080` para probar.
+- La única URL permitida para volver de los enlaces de correo es `finanzas.nightside.vip`.
+  El ingreso con contraseña funciona desde cualquier dirección (también desde
+  `chirisuu.github.io/Mamamia/` mientras se pasan los datos de antes, o en local).
+- `index.html` trae una política CSP: si agregas otro dominio (una API, un CDN), súmalo ahí.
 - En el plan gratis, Supabase **pausa el proyecto tras 7 días sin uso**. Los datos no se
   pierden; se reactiva desde el panel.
 
