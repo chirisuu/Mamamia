@@ -1,0 +1,16 @@
+{
+  "name": "Mamamía — Finanzas personales",
+  "short_name": "Mamamía",
+  "description": "Ingresos, gastos, deudas, suscripciones y ahorro, con gráficos y consejos.",
+  "lang": "es-PE",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f4f1",
+  "theme_color": "#f4f4f1",
+  "icons": [
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

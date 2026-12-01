@@ -20,6 +20,21 @@ También puedes publicarlo en la web: sube `index.html` a un repositorio de GitH
 **Settings → Pages → Deploy from a branch**. Tendrás la app en tu propia URL, accesible
 desde el móvil.
 
+### Instalarla en el móvil
+
+Desde la URL publicada se instala como una app, a pantalla completa y con su propio icono:
+
+- **Android (Chrome)**: menú **⋮** → **Instalar aplicación**.
+- **iPhone (Safari)**: **Compartir** → **Añadir a pantalla de inicio**.
+
+Eso lo hacen posible `manifest.webmanifest` e `icon-512.png`, que acompañan al HTML. Si en
+vez de la URL abres el `index.html` suelto, la app funciona igual: esos dos archivos solo
+sirven para instalarla, y sin ellos se ignoran sin más.
+
+Cada navegador y cada dispositivo guarda sus propios datos. Varias personas pueden usar la
+misma URL sin verse nada entre ellas, pero dos personas en el **mismo** navegador comparten
+el mismo almacén, así que cada una necesita su dispositivo o su perfil.
+
 ## Qué hace
 
 - **Panel** — ingresos, gastos, flujo neto, tasa de ahorro y patrimonio neto del mes, con
