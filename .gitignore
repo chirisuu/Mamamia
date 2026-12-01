@@ -23,3 +23,6 @@ desktop.ini
 # Carpeta temporal del CLI de Supabase
 supabase/.temp/
 supabase/.branches/
+
+# Configuración local de Vercel
+.vercel
