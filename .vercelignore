@@ -1,0 +1,7 @@
+# Vercel sube SOLO los archivos de la app (nunca .env ni supabase/).
+/*
+!/index.html
+!/sw.js
+!/manifest.webmanifest
+!/icon-512.png
+!/vercel.json
