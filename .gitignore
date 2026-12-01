@@ -14,3 +14,12 @@ desktop.ini
 .vscode/
 .idea/
 *.swp
+
+# Secretos locales (contraseña de la base de Supabase)
+.env
+.env.*
+!.env.example
+
+# Carpeta temporal del CLI de Supabase
+supabase/.temp/
+supabase/.branches/

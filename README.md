@@ -3,19 +3,32 @@
 Control de finanzas personales en **un solo archivo HTML**. Ingresos, gastos, deudas,
 suscripciones y ahorro, con gráficos y consejos automáticos sobre tus propios números.
 
-Sin instalación, sin servidor, sin cuenta. Moneda: soles peruanos (S/).
+Cada persona entra con su correo y contraseña, y sus datos se guardan en su cuenta: los ve
+en cualquier dispositivo y nadie más los ve. Funciona sin internet y sube los cambios sola
+cuando vuelve la conexión. Moneda: soles peruanos (S/).
 
 ## Cómo usarlo
 
-Descarga `index.html` y ábrelo con doble clic. Ya está.
+Abre la URL publicada, toca **Crear cuenta** y listo. En otro dispositivo, **Ingresar**
+con el mismo correo y ves lo mismo.
 
 La primera vez verás la app vacía. Ve a **Ajustes → Cargar datos de ejemplo** para ver
 cómo funciona todo con datos de mentira, y luego **Borrar todo** cuando quieras empezar
-con los tuyos.
+con los tuyos (ojo: ambas cosas cambian los datos de tu cuenta en todos tus dispositivos).
 
-También puedes publicarlo en la web: sube `index.html` a un repositorio de GitHub y activa
-**Settings → Pages → Deploy from a branch**. Tendrás la app en tu propia URL, accesible
-desde el móvil.
+### Si ya usabas Mamamía antes de las cuentas
+
+Tus datos de antes están en el navegador donde los cargaste, no en la nube. Para pasarlos a
+tu cuenta:
+
+1. Abre la app **en ese mismo navegador y dispositivo** y **en la misma dirección** que
+   usabas (cada dirección web tiene su propio almacenamiento: los datos de
+   `chirisuu.github.io/Mamamia/` no se ven desde otro dominio).
+2. Crea tu cuenta o ingresa. La app detecta los datos y te ofrece **Subir a mi cuenta**.
+3. Si dijiste «Ahora no», está en **Ajustes → Subir mis datos de este navegador**.
+
+Por si acaso, antes puedes bajar un respaldo en **Ajustes → Exportar copia (.json)** y, si
+algo falla, cargarlo después de ingresar con **Restaurar desde archivo**.
 
 ### Instalarla en el móvil
 
@@ -24,13 +37,12 @@ Desde la URL publicada se instala como una app, a pantalla completa y con su pro
 - **Android (Chrome)**: menú **⋮** → **Instalar aplicación**.
 - **iPhone (Safari)**: **Compartir** → **Añadir a pantalla de inicio**.
 
-Eso lo hacen posible `manifest.webmanifest` e `icon-512.png`, que acompañan al HTML. Si en
-vez de la URL abres el `index.html` suelto, la app funciona igual: esos dos archivos solo
-sirven para instalarla, y sin ellos se ignoran sin más.
+Eso lo hacen posible `manifest.webmanifest` e `icon-512.png`. `sw.js` (un *service worker*)
+guarda la app y la librería de Supabase para que abra aunque no haya internet.
 
-Cada navegador y cada dispositivo guarda sus propios datos. Varias personas pueden usar la
-misma URL sin verse nada entre ellas, pero dos personas en el **mismo** navegador comparten
-el mismo almacén, así que cada una necesita su dispositivo o su perfil.
+Varias personas pueden usar la misma URL, y hasta el mismo navegador: cada una ve solo lo de
+su cuenta. Al **cerrar sesión** se borra la copia de ese navegador; los datos siguen en la
+cuenta.
 
 ## Qué hace
 
@@ -60,13 +72,21 @@ el mismo almacén, así que cada una necesita su dispositivo o su perfil.
 
 ## Dónde están tus datos
 
-En el almacenamiento local de **ese navegador y ese dispositivo**, nada más. No hay
-servidor, no hay cuenta, no se envía nada a ninguna parte.
+En **tu cuenta**, en una base de datos de Supabase (región São Paulo). Cada cuenta tiene una
+sola fila con todos sus datos, y la base solo deja leer y escribir la fila propia (RLS):
+ni otra cuenta ni alguien sin sesión puede verla o tocarla.
 
-La contrapartida es que si borras los datos del navegador, usas el modo incógnito o cambias
-de dispositivo, los datos no te siguen. Usa **Ajustes → Exportar copia** de vez en cuando:
-descarga un `.json` que puedes volver a cargar desde **Restaurar desde archivo**. Ese
-archivo es también la forma de pasar tus datos del móvil al ordenador.
+Además, cada navegador donde ingresas guarda una copia para abrir al instante y seguir
+funcionando sin internet. Lo que cambies sin conexión queda en esa copia y se sube solo al
+volver; el botón de arriba a la derecha dice si está **Guardado**, **Por subir** o **Sin
+conexión**.
+
+Si usas la app en dos dispositivos a la vez y los dos cambian algo antes de sincronizar, la
+nube no pisa nada en silencio: la app te muestra qué hay en cada lado y eliges con cuál
+quedarte (con opción de descargar una copia antes).
+
+Exportar ya no hace falta para respaldar, pero **Ajustes → Exportar copia** sigue ahí si
+quieres un archivo `.json`.
 
 ## Consejos por IA (opcional, desactivado por defecto)
 
@@ -75,7 +95,8 @@ análisis escrito de tu mes.
 
 Antes de activarlo, ten claro que:
 
-- La clave se guarda **sin cifrar** en el almacenamiento local de ese navegador.
+- La clave se guarda **sin cifrar** en el almacenamiento local de ese navegador. **No** se
+  sube a tu cuenta (en cada dispositivo hay que pegarla aparte) y se borra al cerrar sesión.
 - Al pedir un análisis se envía a los servidores de Anthropic un **resumen agregado** de
   tus finanzas: totales por categoría, ratios, deudas, suscripciones y metas. **No** se
   envía la lista de movimientos, ni notas, ni nombres de cuentas.
@@ -92,12 +113,13 @@ contractuales.
 
 ## Para desarrollar
 
-Todo está en `index.html`: HTML, CSS, JavaScript y los gráficos SVG, sin dependencias ni
-paso de compilación. El código está dividido en secciones numeradas y comentadas:
+La app sigue siendo `index.html` (HTML, CSS, JavaScript y gráficos SVG, sin paso de
+compilación) más `sw.js`. La única dependencia es `@supabase/supabase-js`, cargada desde
+jsDelivr con versión fija (2.120.0) y hash SRI. El código está dividido en secciones:
 
 | Sección | Contenido |
 |---|---|
-| §1 | Estado, persistencia en `localStorage`, exportar e importar |
+| §1 | Estado, `guardar()` (copia local + subida programada), exportar e importar |
 | §2 | Utilidades: formato de moneda y fechas, recurrencias |
 | §3 | Motor de cálculo: agregados mensuales, amortización, proyecciones |
 | §4 | Motor de consejos: las 15 reglas |
@@ -107,6 +129,7 @@ paso de compilación. El código está dividido en secciones numeradas y comenta
 | §8 | Integración opcional con la API de Claude |
 | §9 | Datos de ejemplo |
 | §10 | Render y eventos |
+| §11 | Cuentas y nube: ingreso, registro, sincronización, choques entre dispositivos, subir los datos de antes |
 
 Los cálculos de amortización están contrastados contra una tabla de amortización calculada
 aparte, y cada regla de consejos tiene un escenario que la dispara.
@@ -115,3 +138,33 @@ aparte, y cada regla de consejos tiene un escenario que la dispara.
 clave al bucle de `migrar()`. Esa función fusiona lo guardado con el estado inicial, así
 que una copia anterior que no conozca la sección nueva se completa con los valores por
 defecto en lugar de perder lo que ya traía.
+
+### Supabase
+
+- Proyecto `mamamia` (ref `cjouqmrdajltjqupvrgm`, región `sa-east-1`), aparte del de NightFit.
+- La URL y la clave **publicable** van en `index.html` a propósito: son públicas por diseño.
+  Lo que protege los datos es RLS. La contraseña de la base va en `.env` (ver `.env.example`),
+  que nunca se sube.
+- Esquema: `supabase/migrations/`. Una tabla, `finance_states` (`user_id`, `data jsonb`,
+  `version`, `updated_at`), con RLS de fila propia y sin permiso de borrado, y la función
+  `save_finance_state(p_data, p_base_version)`: solo guarda si la nube sigue en la versión
+  sobre la que se hicieron los cambios; si no, devuelve la versión actual y la app avisa.
+- Para deshacer la migración: `supabase/rollback/` (borra la tabla y los datos: exporta antes).
+- Auth (`supabase/config.toml`, se aplica con `supabase config push`): correo y contraseña,
+  mínimo 8 caracteres, **sin confirmación por correo**. Supabase solo manda correos a los
+  miembros del equipo mientras no haya un SMTP propio, así que confirmar el correo dejaría
+  fuera a cualquier otra persona. Por lo mismo, «¿Olvidaste tu contraseña?» solo le llega a
+  quien sea del equipo: a los demás se les cambia desde el panel de Supabase
+  (**Authentication → Users**). Si algún día se configura un SMTP, se puede activar
+  `enable_confirmations`.
+- URLs permitidas para volver de los enlaces de correo: `finanzas.nightside.vip`,
+  `chirisuu.github.io/Mamamia/` y `localhost:8080` / `127.0.0.1:8080` para probar.
+- En el plan gratis, Supabase **pausa el proyecto tras 7 días sin uso**. Los datos no se
+  pierden; se reactiva desde el panel.
+
+Para probar en local sirve cualquier servidor estático en el puerto 8080 (la app usa la base
+real, así que crea cuentas de prueba y bórralas al terminar). Con `file://` también abre,
+pero sin el modo offline de `sw.js`.
+
+**Al cambiar la versión de supabase-js**, actualiza a la vez la URL y el `integrity` en
+`index.html` y la constante `LIB` de `sw.js`, y sube el nombre de `CACHE` en `sw.js`.
