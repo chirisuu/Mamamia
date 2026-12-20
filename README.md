@@ -1,4 +1,4 @@
-# Mamamía
+# NightCash (antes Mamamía)
 
 Control de finanzas personales en **un solo archivo HTML**. Ingresos, gastos, deudas,
 suscripciones y ahorro, con gráficos y consejos automáticos sobre tus propios números.
@@ -6,6 +6,13 @@ suscripciones y ahorro, con gráficos y consejos automáticos sobre tus propios 
 Cada persona entra con su correo y contraseña, y sus datos se guardan en su cuenta: los ve
 en cualquier dispositivo y nadie más los ve. Funciona sin internet y sube los cambios sola
 cuando vuelve la conexión. Moneda: soles peruanos (S/).
+
+
+## NightCash (dic 2026)
+
+- **Nuevo nombre:** NightCash. Las claves de guardado (`mamamia.*`) y la tabla `finance_states` **no cambiaron**, para no perder los datos de nadie.
+- **Modo demo:** botón «Probar sin registrarme» en la pantalla de ingreso, o el enlace `https://finanzas.nightside.vip/?demo`. Usa datos de ejemplo solo en memoria: sin sesión, `guardar()` no escribe nada.
+- **Registro rápido:** botón «+» (o tecla N). Entiende frases como «menú 12», «taxi 8.50 yape» o «sueldo 1500» y elige la categoría sola.
 
 ## Cómo usarlo
 

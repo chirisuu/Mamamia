@@ -1,9 +1,9 @@
-/* Service worker de Mamamía: deja abrir la app sin internet.
+/* Service worker de NightCash (antes Mamamía): deja abrir la app sin internet.
    Solo guarda la propia app y la librería de Supabase (versión fija). Las
    peticiones a la API de Supabase no pasan por aquí: tus datos nunca quedan en
    esta caché, sino en la copia local que maneja index.html. */
 
-const CACHE = "mamamia-app-v1";
+const CACHE = "nightcash-app-v1";
 const LIB = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js";
 const APP = ["./", "./manifest.webmanifest", "./icon-512.png"];
 

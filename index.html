@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Mamamía — Finanzas personales</title>
+<title>NightCash — Finanzas personales</title>
 <meta name="description" content="Control de ingresos, gastos, deudas, suscripciones y ahorro, con gráficos y consejos financieros.">
 <meta name="color-scheme" content="light dark">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://cjouqmrdajltjqupvrgm.supabase.co https://api.anthropic.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
@@ -12,7 +12,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Mamamía">
+<meta name="apple-mobile-web-app-title" content="NightCash">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%232a78d6'/%3E%3Cstop offset='1' stop-color='%231baf7a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ctext x='32' y='45' font-family='system-ui,sans-serif' font-size='33' font-weight='700' fill='white' text-anchor='middle'%3ES/%3C/text%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="icon-512.png">
@@ -331,13 +331,52 @@ body.sin-sesion .barra, body.sin-sesion main { display:none; }
 .auth-msg { font-size:.85rem; min-height:1.3em; margin:.55rem 0 0; color:var(--critico); }
 .auth-msg.ok { color: var(--bien-txt); }
 .enlace { border:0; background:none; padding:.3rem; cursor:pointer; color:var(--s1); font-size:.85rem; text-decoration:underline; }
+
+/* NightCash: registro rápido y modo demo */
+.fab { position:fixed; right:max(1.1rem, env(safe-area-inset-right)); bottom:max(1.1rem, env(safe-area-inset-bottom)); z-index:150; width:58px; height:58px; border-radius:50%; border:0;
+  background:var(--s1); color:#fff; font-size:2rem; line-height:1; display:grid; place-items:center; cursor:pointer;
+  box-shadow:0 8px 24px rgba(0,0,0,.25); transition:transform .15s; }
+.fab:hover { transform:scale(1.06); } .fab:active { transform:scale(.93); }
+body.sin-sesion .fab { display:none; }
+body:not(.sin-sesion) main { padding-bottom:6.5rem; }
+body:not(.sin-sesion) #toast { bottom:5.6rem; }
+.rapido .rap-frase { width:100%; font:inherit; font-size:1.05rem; padding:.75rem .9rem; border-radius:12px; border:1px solid var(--borde); background:var(--superficie-2); color:var(--tinta); }
+.rapido .rap-frase:focus { outline:2px solid var(--s1); outline-offset:1px; }
+.rap-entendi { min-height:1.25em; margin:.4rem 0 .7rem; }
+.rap-monto { display:flex; align-items:baseline; gap:.45rem; margin:.3rem 0 .4rem; font-weight:700; }
+.rap-monto span { font-size:1.35rem; color:var(--tinta-2); }
+.rap-monto input { flex:1; min-width:0; font:inherit; font-size:2.2rem; font-weight:700; border:0; border-bottom:2px solid var(--linea); background:transparent; color:var(--tinta); padding:.1rem 0; font-variant-numeric:tabular-nums; }
+.rap-monto input:focus { outline:none; border-color:var(--s1); }
+.rap-lab { font-size:.78rem; font-weight:600; color:var(--tinta-2); margin:.75rem 0 .35rem; }
+.rap-cat[aria-pressed="true"] { background:var(--c); border-color:var(--c); color:#fff; }
+.rap-dias { margin-top:.8rem; }
+.demo-bar { display:flex; flex-wrap:wrap; gap:.45rem .6rem; align-items:center; justify-content:center; padding:.5rem .8rem; background:#1d1838; color:#fff; font-size:.85rem; text-align:center; }
+.demo-bar .btn { min-height:32px; padding:.2rem .75rem; font-size:.8rem; }
+.sync[data-e="demo"] .pt { background:#8b6cff; }
+#auth .demo-btn { width:100%; justify-content:center; margin-top:.8rem; min-height:44px; }
+.demo-card { border-color:#8b6cff; }
+
+/* NightCash: interactivo */
+.tocable { cursor:pointer; }
+svg rect.tocable:hover { fill: var(--superficie-2); }
+.racha-bar { display:flex; flex-wrap:wrap; gap:.5rem .8rem; align-items:center; padding:.7rem .9rem; margin-bottom:.8rem; border-radius:var(--r); background:var(--superficie); border:1px solid var(--borde); box-shadow:var(--sombra); font-size:.9rem; }
+.racha-bar .crece { flex:1 1 auto; }
+.res-canvas { display:block; width:100%; max-width:300px; height:auto; margin:0 auto; border-radius:16px; box-shadow:0 10px 30px rgba(0,0,0,.35); }
+.res-op { display:flex; gap:.45rem; align-items:center; justify-content:center; margin-top:.8rem; font-size:.88rem; }
+.confeti { position:fixed; inset:0; pointer-events:none; z-index:300; overflow:hidden; }
+.confeti i { position:absolute; top:-14px; width:9px; height:13px; border-radius:2px; animation:caer linear forwards; }
+@keyframes caer { to { transform:translateY(106vh) rotate(620deg); } }
+@media (prefers-reduced-motion: no-preference) {
+  .medidor .relleno { animation: llenar .9s cubic-bezier(.2,.8,.2,1) both; }
+  @keyframes llenar { from { width:0; } }
+}
 </style>
 </head>
 <body class="sin-sesion">
 
 <div class="barra">
   <header class="top">
-    <div class="marca"><span class="logo" aria-hidden="true"></span><span class="nombre">Mamamía</span></div>
+    <div class="marca"><span class="logo" aria-hidden="true"></span><span class="nombre">NightCash</span></div>
     <div class="crece"></div>
     <div class="mes-nav">
       <button class="btn icono" id="mes-prev" title="Mes anterior" aria-label="Mes anterior">‹</button>
@@ -350,7 +389,10 @@ body.sin-sesion .barra, body.sin-sesion main { display:none; }
   <nav class="tabs" id="tabs" aria-label="Secciones"></nav>
 </div>
 
+<div class="demo-bar oculto" id="demo-bar" role="status"><span>👀 <b>Modo demo:</b> son datos de ejemplo y nada se guarda.</span><button class="btn pri" data-act="demo-registro">Crear mi cuenta</button><button class="btn" data-act="demo-salir">Salir</button></div>
+
 <main id="app"></main>
+<button class="fab" id="fab" type="button" aria-label="Anotar un gasto o ingreso" title="Anotar al toque (tecla N)"><span aria-hidden="true">+</span></button>
 
 <div id="auth" aria-labelledby="auth-tit"><div class="caja"><p class="sub" id="auth-tit">Cargando…</p></div></div>
 <div id="tip" role="status" aria-live="off"></div>
@@ -504,7 +546,7 @@ function commit(fn) {
 }
 
 /** Descarga un estado como .json. La clave de API nunca va en el archivo. */
-function descargarJSON(estado, prefijo = "mamamia") {
+function descargarJSON(estado, prefijo = "nightcash") {
   const blob = new Blob([JSON.stringify(sinApiKey(estado), null, 2)], { type: "application/json" });
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
@@ -526,7 +568,7 @@ function importarJSON(archivo) {
       try { crudo = JSON.parse(String(lector.result)); }
       catch { throw new Error("el archivo no es un JSON válido."); }
       const datos = migrar(crudo);
-      if (!datos) throw new Error("no tiene el formato de una copia de Mamamía.");
+      if (!datos) throw new Error("no tiene el formato de una copia de NightCash.");
       if (tieneContenido(S) && !confirm("Los datos del archivo reemplazan a los de tu cuenta, en todos tus dispositivos. ¿Seguir?")) return;
       datos.ajustes.apiKey = localStorage.getItem(CLAVE_APIKEY) || "";
       S = datos;
@@ -1292,8 +1334,10 @@ function grBarrasRank(w, { datos, fmt = money, maxFilas = 8, unidad = "" }) {
   filas.forEach((f, i) => {
     const y = padT + i * fh;
     const bw = (f.valor / max) * iw;
-    g += `<text x="0" y="${y + 19}" font-size="12" fill="var(--tinta-2)">${esc(recortar(f.etiqueta, Math.floor(anchoEtiq / 7)))}</text>`;
-    g += `<path d="${barraH(anchoEtiq, y + 8, bw, 14)}" fill="var(--s1)" ${tipAttr(`${f.etiqueta}: ${fmt(f.valor)}${unidad}`)}/>`;
+    const clic = f.id ? ` data-act="ver-cat" data-id="${esc(f.id)}" class="tocable"` : "";
+    if (f.id) g += `<rect x="0" y="${y}" width="${w}" height="${fh}" fill="transparent"${clic}><title>Toca para ver el detalle</title></rect>`;
+    g += `<text x="0" y="${y + 19}" font-size="12" fill="var(--tinta-2)"${clic}>${esc(recortar(f.etiqueta, Math.floor(anchoEtiq / 7)))}</text>`;
+    g += `<path d="${barraH(anchoEtiq, y + 8, bw, 14)}" fill="var(--s1)"${clic} ${tipAttr(`${f.etiqueta}: ${fmt(f.valor)}${unidad}`)}/>`;
     g += `<text x="${anchoEtiq + iw + 6}" y="${y + 19}" font-size="12" fill="var(--tinta)" font-variant-numeric="tabular-nums">${esc(fmt(f.valor))}</text>`;
   });
 
@@ -1696,9 +1740,13 @@ function formAporte(metaId) {
     ],
     onGuardar(v) {
       if (v.monto <= 0) return toast("El monto tiene que ser mayor que cero.");
+      const obj = num(m.objetivo), antes = aportadoMeta(m);
       commit(() => { (m.aportes ||= []).push({ id: uid(), ...v }); });
       dlg.close();
-      toast("Aporte registrado.");
+      const despues = aportadoMeta(m);
+      if (obj > 0 && antes < obj && despues >= obj) celebrar(`¡Cumpliste tu meta «${m.nombre}»! 🎉`);
+      else if (obj > 0 && antes < obj / 2 && despues >= obj / 2) celebrar(`¡Vas por la mitad de «${m.nombre}»! 💪`, true);
+      else toast("Aporte registrado.");
     },
   });
 }
@@ -1752,8 +1800,13 @@ function vistaPanel() {
   const acum = serie.map((s) => (acumulado += s.neto));
 
   const proximos = proximosEventos(30);
+  const r = racha();
 
   return `
+  <div class="racha-bar">
+    <span class="crece">${r.n >= 2 ? `🔥 <b>${r.n} días seguidos</b> anotando tus gastos` : r.n === 1 ? "🔥 Llevas <b>1 día</b> anotando. ¡Vuelve mañana!" : "✍️ Anota un gasto hoy y empieza tu racha"}${r.n && !r.hoy ? ' <span class="sub">· anota hoy para no perderla</span>' : ""}</span>
+    <button class="btn mini pri" data-act="resumen-mes">📸 Resumen del mes</button>
+  </div>
   <div class="kpis">
     ${kpi("Ingresos", money0(a.ingresos), delta(a.ingresos, a.prev.ingresos, true))}
     ${kpi("Gastos", money0(a.gastos), delta(a.gastos, a.prev.gastos, false))}
@@ -1769,6 +1822,11 @@ function vistaPanel() {
     <div class="card-cab"><h2 class="crece">Qué dicen tus números</h2>
       <button class="btn mini" data-act="ir" data-v="consejos">Ver todos (${hs.length})</button></div>
     ${hs.slice(0, 4).map(tarjetaConsejo).join("")}
+  </div>
+
+  <div class="card">
+    <div class="card-cab"><h2 class="crece">En qué se te fue el dinero</h2><span class="sub">toca una categoría</span></div>
+    ${grafico((w) => grBarrasRank(w, { maxFilas: 6, datos: a.porCategoria.map((c) => ({ etiqueta: `${emojiCat(cat(c.id) || { nombre: c.nombre })} ${c.nombre}`, valor: c.total, id: c.id })) }))}
   </div>
 
   <div class="grid dos">
@@ -1869,7 +1927,7 @@ function vistaMovimientos() {
 
   <div class="card">
     <div class="card-cab"><h2 class="crece">En qué se te fue el dinero</h2><span class="sub">gastos de ${esc(mesNombre(mesActual))}</span></div>
-    ${grafico((w) => grBarrasRank(w, { datos: a.porCategoria.map((c) => ({ etiqueta: c.nombre, valor: c.total })) }))}
+    ${grafico((w) => grBarrasRank(w, { datos: a.porCategoria.map((c) => ({ etiqueta: c.nombre, valor: c.total, id: c.id })) }))}
   </div>
 
   <div class="card">
@@ -2310,7 +2368,8 @@ function vistaAjustes() {
   const legado = datosLegados();
   const [syncTxt, syncAyuda] = SYNC[nube.estado] || SYNC.ok;
   return `
-  <div class="card">
+  ${demo ? tarjetaDemo() : ""}
+  <div class="card${demo ? " oculto" : ""}">
     <div class="card-cab"><h2 class="crece">Tu cuenta</h2>
       <span class="sub"><span class="punto" style="background:${{ ok: "var(--bien)", guardando: "var(--aviso)", pendiente: "var(--aviso)", offline: "var(--grave)" }[nube.estado] || "var(--critico)"}"></span>${esc(syncTxt)}</span></div>
     <p class="sub">Entraste como <b>${esc(nube.usuario?.email || "")}</b>. Tus datos se guardan en tu cuenta y los ves en cualquier
@@ -2377,7 +2436,7 @@ function vistaAjustes() {
 
   <div class="card">
     <div class="card-cab"><h2 class="crece">Aviso</h2></div>
-    <p class="sub">Mamamía es una herramienta de organización personal, no asesoría financiera profesional.
+    <p class="sub">NightCash es una herramienta de organización personal, no asesoría financiera profesional.
       Los cálculos de amortización asumen cuotas y tasas constantes y no incluyen comisiones, seguros ni portes,
       así que las fechas y los intereses son estimaciones, no cifras contractuales.</p>
   </div>`;
@@ -2686,6 +2745,10 @@ document.addEventListener("click", (ev) => {
 
   switch (acc) {
     case "ir": return irA(b.dataset.v);
+    case "demo-registro": return salirDemo("registro");
+    case "demo-salir":    return salirDemo("ingresar");
+    case "ver-cat":       return verCategoria(id);
+    case "resumen-mes":   return abrirResumen();
 
     case "nuevo-mov":   return formMovimiento(null);
     case "edit-mov":    return formMovimiento(id);
@@ -2749,7 +2812,7 @@ document.addEventListener("click", (ev) => {
     case "subir-legado": return ofrecerSubida();
     case "sync-ahora":
       return (nube.sucio ? subir() : revisarNube()).then(() => { render(); toast((SYNC[nube.estado] || SYNC.ok)[1]); });
-    case "salir": return salir();
+    case "salir": return demo ? salirDemo("ingresar") : salir();
   }
 });
 
@@ -2805,6 +2868,7 @@ document.addEventListener("click", (ev) => {
 });
 
 document.getElementById("sync-btn").onclick = () => {
+  if (demo) return irA("ajustes");
   if (nube.estado === "conflicto") return mostrarConflicto();
   if (nube.estado === "error") return sesionVencida();
   irA("ajustes");
@@ -2917,6 +2981,7 @@ const SYNC = {
   offline:   ["Sin conexión",   "Sin internet: tus cambios se guardan en este dispositivo y se suben solos cuando vuelve la conexión."],
   conflicto: ["Revisar",        "Otro dispositivo guardó cambios más nuevos. Elige con qué te quedas."],
   error:     ["Vuelve a entrar", "Tu sesión venció. Tus cambios siguen guardados en este dispositivo."],
+  demo:      ["Modo demo",      "Estás probando con datos de ejemplo: nada se guarda."],
 };
 
 function pintarSync(estado) {
@@ -3128,7 +3193,7 @@ async function mostrarConflicto() {
   dlgNube.onclick = (ev) => {
     const b = ev.target.closest("[data-n]");
     if (!b) return;
-    if (b.dataset.n === "copia") return descargarJSON(S, "mamamia-este-dispositivo");
+    if (b.dataset.n === "copia") return descargarJSON(S, "nightcash-este-dispositivo");
     if (b.dataset.n === "nube") {
       if (!confirm("Se descartan los cambios de este dispositivo que no se subieron. ¿Seguir?")) return;
       nube.conflicto = false;
@@ -3159,7 +3224,7 @@ function ofrecerSubida(legado = datosLegados()) {
   const cuentaConDatos = tieneContenido(S);
   dlgNube.innerHTML = `
     <div class="dlg-cab"><h2>Subir mis datos de este navegador</h2>
-      <p class="sub">Este navegador tiene datos de Mamamía de antes de las cuentas. Súbelos solo si son tuyos:</p></div>
+      <p class="sub">Este navegador tiene datos de NightCash (antes Mamamía) de antes de las cuentas. Súbelos solo si son tuyos:</p></div>
     <div class="dlg">
       <div class="nota" style="border-left-color:var(--s1)">${resumenDatos(legado)}</div>
       ${cuentaConDatos
@@ -3176,7 +3241,7 @@ function ofrecerSubida(legado = datosLegados()) {
   dlgNube.onclick = (ev) => {
     const b = ev.target.closest("[data-n]");
     if (!b) return;
-    if (b.dataset.n === "copia") return descargarJSON(legado, "mamamia-navegador");
+    if (b.dataset.n === "copia") return descargarJSON(legado, "nightcash-navegador");
     if (b.dataset.n === "no") {
       sessionStorage.setItem(CLAVE_OMITIR, "1");
       dlgNube.close();
@@ -3211,7 +3276,7 @@ function errorAuth(e) {
   if (/already (been )?registered|user_already_exists/i.test(m)) return "Ya hay una cuenta con ese correo. Ingresa o recupera tu contraseña.";
   if (/at least|weak|password should/i.test(m)) return "La contraseña debe tener al menos 8 caracteres.";
   if (/rate limit|too many|security purposes/i.test(m)) return "Demasiados intentos seguidos. Espera un minuto y vuelve a probar.";
-  if (/not authorized|sending .*email|error sending/i.test(m)) return "No se pudo enviar el correo. Pide a quien administra Mamamía que te cambie la contraseña.";
+  if (/not authorized|sending .*email|error sending/i.test(m)) return "No se pudo enviar el correo. Pide a quien administra NightCash que te cambie la contraseña.";
   if (/email not confirmed/i.test(m)) return "Falta confirmar tu correo: revisa tu bandeja de entrada.";
   if (/different from the old|same.*password/i.test(m)) return "La contraseña nueva tiene que ser distinta de la anterior.";
   if (/invalid.*email|email.*invalid|validate email/i.test(m)) return "Ese correo no parece válido.";
@@ -3224,12 +3289,12 @@ function pintarAuth(modo, mensaje = "", correo = "", ok = false) {
   document.body.classList.add("sin-sesion");
   const caja = document.getElementById("auth");
   caja.classList.remove("oculto");
-  const marca = `<div class="marca"><span class="logo" aria-hidden="true"></span><span>Mamamía</span></div>`;
+  const marca = `<div class="marca"><span class="logo" aria-hidden="true"></span><span>NightCash</span></div><p class="sub" style="margin:-.35rem 0 .7rem">Antes se llamaba Mamamía</p>`;
 
   if (modo === "cargando" || modo === "sin-red") {
     caja.innerHTML = `<div class="caja">${marca}
       <p class="sub" id="auth-tit">${modo === "cargando" ? "Cargando tus datos…" : "Necesitas internet para entrar la primera vez en este dispositivo."}</p>
-      ${modo === "sin-red" ? `<button class="btn" data-auth-ir="reintentar">Reintentar</button>` : ""}</div>`;
+      ${modo === "sin-red" ? `<button class="btn" data-auth-ir="reintentar">Reintentar</button><button type="button" class="btn demo-btn" data-auth-ir="demo">👀 Probar sin registrarme</button>` : ""}</div>`;
     return;
   }
 
@@ -3267,6 +3332,7 @@ function pintarAuth(modo, mensaje = "", correo = "", ok = false) {
         ${modo === "ingresar" ? `<p style="margin:.7rem 0 0;text-align:center"><button type="button" class="enlace" data-auth-ir="olvido">¿Olvidaste tu contraseña?</button></p>` : ""}
         ${modo === "olvido" ? `<p style="margin:.7rem 0 0;text-align:center"><button type="button" class="enlace" data-auth-ir="ingresar">Volver a ingresar</button></p>` : ""}
       </form>
+      ${modo === "ingresar" || modo === "registro" ? `<button type="button" class="btn demo-btn" data-auth-ir="demo">👀 Probar sin registrarme</button><p class="sub" style="text-align:center;margin-top:.4rem">Con datos de ejemplo. No necesitas correo.</p>` : ""}
     </div>`;
   if (window.matchMedia("(pointer: fine)").matches) {
     setTimeout(() => caja.querySelector(correo ? 'input[name="clave"]' : "input")?.focus(), 30);
@@ -3277,6 +3343,7 @@ document.getElementById("auth").addEventListener("click", (ev) => {
   const b = ev.target.closest("[data-auth-ir]");
   if (!b) return;
   if (b.dataset.authIr === "reintentar") return location.reload();
+  if (b.dataset.authIr === "demo") return entrarDemo();
   const correo = document.querySelector('#auth input[name="correo"]')?.value || "";
   pintarAuth(b.dataset.authIr, "", correo);
 });
@@ -3454,12 +3521,374 @@ setInterval(() => {
   if (nube.usuario && document.visibilityState === "visible") revisarNube();
 }, 60000);
 
+
+/* ============================================================================
+   §12 · NIGHTCASH: MODO DEMO Y REGISTRO RÁPIDO
+   El demo usa datosEjemplo() solo en memoria. Sin usuario, guardar() no escribe
+   nada (ni en este navegador ni en la nube), así que no puede tocar datos reales.
+   ========================================================================== */
+let demo = false;
+const PARAMS = new URLSearchParams(location.search);
+
+function entrarDemo() {
+  demo = true;
+  nube.usuario = null;
+  S = datosEjemplo();
+  mesActual = mesHoy();
+  vista = "panel";
+  document.body.classList.add("modo-demo");
+  document.getElementById("demo-bar").classList.remove("oculto");
+  mostrarApp();
+  pintarSync("demo");
+  toast("Modo demo: toca todo lo que quieras, nada se guarda.");
+}
+
+/** Sale del demo recargando la app limpia (así no queda nada del ejemplo en memoria). */
+function salirDemo(modo) {
+  location.replace(urlApp() + (modo === "registro" ? "?registro" : ""));
+}
+
+function tarjetaDemo() {
+  return `<div class="card demo-card">
+    <div class="card-cab"><h2 class="crece">Estás en el modo demo</h2></div>
+    <p class="sub">Todo lo que ves son datos de ejemplo. Puedes anotar, editar y borrar lo que quieras: nada se guarda y no afecta a nadie.</p>
+    <div class="acciones" style="margin-top:.8rem">
+      <button class="btn pri" data-act="demo-registro">Crear mi cuenta</button>
+      <button class="btn" data-act="demo-salir">Salir del demo</button>
+    </div>
+  </div>`;
+}
+
+/* ---- Registro rápido: «menú 12», «taxi 8.50 yape», «sueldo 1500» ---- */
+const norm = (t) => String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+const EMOJI_CAT = {
+  sueldo: "💼", negocio: "🏪", "otros ingresos": "🎁", alquiler: "🏠", comida: "🍲", transporte: "🚌",
+  servicios: "💡", salud: "💊", educacion: "📚", ocio: "🎉", ropa: "👕", suscripciones: "📺",
+  deudas: "💳", ahorro: "🐷", otros: "🧾",
+};
+const emojiCat = (c) => EMOJI_CAT[norm(c.nombre)] || "🏷️";
+const PALABRAS = [
+  ["comida", /\b(menu|almuerzo|desayuno|cena|comida|pollo|broaster|chifa|ceviche|mercado|bodega|tienda|pan|cafe|delivery|rappi|pedidosya|snack|gaseosa|fruta|plaza vea|tottus|kfc|bembos|pizza|hamburguesa|salchipapa|anticuchos?|jugo|helado|galletas?)\b/],
+  ["transporte", /\b(taxi|uber|didi|cabify|indrive|indriver|combi|micro|bus|metropolitano|corredor|pasajes?|gasolina|grifo|estacionamiento|peaje|mototaxi|tren|colectivo)\b/],
+  ["servicios", /\b(luz|agua|internet|cable|celular|telefono|recarga|gas|movistar|entel|bitel|enel|sedapal)\b/],
+  ["salud", /\b(farmacia|pastillas?|medicinas?|doctor|dentista|inkafarma|mifarma|clinica|analisis|consulta)\b/],
+  ["educacion", /\b(curso|libros?|universidad|utp|matricula|pension|copias|utiles|clases?|academia)\b/],
+  ["ocio", /\b(cine|salida|chelas?|cervezas?|juegos?|discoteca|concierto|steam|viaje|fiesta|tragos?)\b/],
+  ["ropa", /\b(polos?|zapatillas|ropa|pantalon|jeans?|casaca|zapatos|vestido|short)\b/],
+  ["suscripciones", /\b(netflix|spotify|disney|hbo|youtube|prime|icloud|chatgpt|claude|suscripcion)\b/],
+  ["alquiler", /\b(alquiler|cuarto|renta|departamento)\b/],
+  ["deudas", /\b(deuda|prestamo|cuota)\b/],
+  ["ahorro", /\b(ahorro|ahorre|alcancia|chanchito)\b/],
+  ["sueldo", /\b(sueldo|quincena|salario|me pagaron)\b/],
+  ["negocio", /\b(venta|vendi|cliente|negocio|cobre)\b/],
+  ["otros ingresos", /\b(propina|regalo|bono|gratificacion|devolucion|me yapearon|me depositaron)\b/],
+];
+const INGRESO_RE = /\b(sueldo|quincena|salario|me pagaron|venta|vendi|cobre|propina|bono|gratificacion|ingreso|me yapearon|me depositaron|devolucion)\b/;
+const METODOS = ["Efectivo", "Yape", "Plin", "Tarjeta"];
+const METODO_RE = [["Yape", /\b(yape|yapee|yapearon)\b/], ["Plin", /\bplin\b/], ["Efectivo", /\b(efectivo|cash)\b/], ["Tarjeta", /\b(tarjeta|visa|mastercard|debito|credito)\b/]];
+
+function parsearMonto(t) {
+  let s = String(t || "").replace(/s\/\s*/i, "").trim().replace(/[.,]$/, "");
+  if (/^\d{1,3}(,\d{3})+(\.\d+)?$/.test(s)) s = s.replace(/,/g, "");
+  else s = s.replace(",", ".");
+  const n = parseFloat(s);
+  return Number.isFinite(n) && n > 0 ? Math.round(n * 100) / 100 : 0;
+}
+
+function interpretar(frase, tipoActual) {
+  const n = norm(frase);
+  const nums = n.match(/\d[\d.,]*/g);
+  const monto = nums ? parsearMonto(nums[nums.length - 1]) : 0;
+  const tipo = INGRESO_RE.test(n) ? "ingreso" : tipoActual;
+  const cats = S.categorias.filter((c) => c.tipo === tipo);
+  let cat = cats.find((c) => norm(c.nombre).length > 2 && n.includes(norm(c.nombre)));
+  if (!cat) for (const [nombre, re] of PALABRAS) {
+    if (!re.test(n)) continue;
+    cat = cats.find((c) => norm(c.nombre) === nombre);
+    if (cat) break;
+  }
+  let metodo = "";
+  for (const [m, re] of METODO_RE) if (re.test(n)) { metodo = m; break; }
+  let nota = String(frase || "")
+    .replace(/s\/\s*/gi, " ").replace(/\d[\d.,]*/g, " ")
+    .replace(/\b(soles?|lucas?|luca|yape|yapee|plin|efectivo|cash|tarjeta)\b/gi, " ")
+    .replace(/\s+/g, " ").replace(/^[\s,.;:-]+|[\s,.;:-]+$/g, "");
+  if (nota) nota = nota[0].toUpperCase() + nota.slice(1);
+  return { monto, tipo, catId: cat?.id || null, metodo, nota };
+}
+
+const isoDe = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+
+function formRapido() {
+  const st = { tipo: "gasto", catId: null, metodo: "", dia: "hoy", nota: "", catManual: false, montoManual: false };
+  dlg.innerHTML = `
+    <div class="dlg-cab"><h2>Anotar al toque</h2>
+      <p class="sub">Escríbelo como te salga: «menú 12», «taxi 8.50 yape» o «sueldo 1500».</p></div>
+    <form class="dlg rapido" id="rap-form" autocomplete="off" novalidate>
+      <input class="rap-frase" name="frase" placeholder="menú 12" aria-label="Escribe el gasto o ingreso" enterkeyhint="done">
+      <p class="sub rap-entendi" aria-live="polite"></p>
+      <div class="seg rap-tipo" role="group" aria-label="Tipo">
+        <button type="button" data-tipo="gasto" aria-pressed="true">Gasto</button>
+        <button type="button" data-tipo="ingreso" aria-pressed="false">Ingreso</button>
+      </div>
+      <label class="rap-monto"><span>S/</span><input name="monto" inputmode="decimal" placeholder="0.00" aria-label="Monto en soles"></label>
+      <div class="rap-lab">Categoría</div>
+      <div class="chips rap-cats" role="group" aria-label="Categoría"></div>
+      <div class="rap-lab">¿Cómo pagaste? <span class="sub">(opcional)</span></div>
+      <div class="chips rap-mets" role="group" aria-label="Método">${METODOS.map((x) => `<button type="button" class="chip" data-met="${x}" aria-pressed="false">${x}</button>`).join("")}</div>
+      <div class="chips rap-dias" role="group" aria-label="Día">
+        <button type="button" class="chip" data-dia="hoy" aria-pressed="true">Hoy</button>
+        <button type="button" class="chip" data-dia="ayer" aria-pressed="false">Ayer</button>
+      </div>
+      <div class="dlg-pie">
+        <button type="button" class="btn" id="rap-mas">Más opciones</button>
+        <span style="flex:1"></span>
+        <button type="button" class="btn" id="dlg-cancel">Cancelar</button>
+        <button type="submit" class="btn pri">Anotar</button>
+      </div>
+    </form>`;
+  const f = dlg.querySelector("#rap-form");
+  const frase = f.querySelector(".rap-frase");
+  const monto = f.querySelector('[name="monto"]');
+  const entendi = f.querySelector(".rap-entendi");
+  const marcar = (sel, clave, val) => f.querySelectorAll(sel).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset[clave] === val)));
+  const pintarCats = () => {
+    const cats = S.categorias.filter((c) => c.tipo === st.tipo);
+    if (!cats.some((c) => c.id === st.catId)) st.catId = null;
+    f.querySelector(".rap-cats").innerHTML = cats.map((c) =>
+      `<button type="button" class="chip rap-cat" data-cat="${esc(c.id)}" aria-pressed="${c.id === st.catId}" style="--c:${esc(c.color || "#6b6a66")}"><span aria-hidden="true">${emojiCat(c)}</span> ${esc(c.nombre)}</button>`).join("");
+  };
+  const pintarTipo = () => { marcar(".rap-tipo button", "tipo", st.tipo); pintarCats(); };
+  const pintarEntendi = () => {
+    const m = parsearMonto(monto.value);
+    const c = S.categorias.find((x) => x.id === st.catId);
+    entendi.textContent = m ? `Entendí: ${st.tipo} de ${nfMoneda.format(m)}${c ? ` en ${emojiCat(c)} ${c.nombre}` : ""}${st.metodo ? ` con ${st.metodo}` : ""}.` : "";
+  };
+  pintarTipo();
+
+  frase.addEventListener("input", () => {
+    const r = interpretar(frase.value, st.tipo);
+    if (r.tipo !== st.tipo) { st.tipo = r.tipo; pintarTipo(); }
+    if (r.monto && !st.montoManual) monto.value = String(r.monto);
+    if (r.catId && !st.catManual) { st.catId = r.catId; marcar(".rap-cat", "cat", r.catId); }
+    if (r.metodo) { st.metodo = r.metodo; marcar(".rap-mets .chip", "met", r.metodo); }
+    st.nota = r.nota;
+    pintarEntendi();
+  });
+  monto.addEventListener("input", () => { st.montoManual = monto.value.trim() !== ""; pintarEntendi(); });
+  f.addEventListener("click", (e) => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    if (b.dataset.tipo) { st.tipo = b.dataset.tipo; pintarTipo(); }
+    else if (b.dataset.cat) { st.catId = b.dataset.cat; st.catManual = true; marcar(".rap-cat", "cat", st.catId); }
+    else if (b.dataset.met) { st.metodo = st.metodo === b.dataset.met ? "" : b.dataset.met; marcar(".rap-mets .chip", "met", st.metodo); }
+    else if (b.dataset.dia) { st.dia = b.dataset.dia; marcar(".rap-dias .chip", "dia", st.dia); }
+    else return;
+    pintarEntendi();
+  });
+  f.querySelector("#dlg-cancel").onclick = () => dlg.close();
+  f.querySelector("#rap-mas").onclick = () => { dlg.close(); formMovimiento(null); };
+  f.onsubmit = (e) => {
+    e.preventDefault();
+    const m = parsearMonto(monto.value);
+    if (!m) { toast("Escribe cuánto fue."); return monto.focus(); }
+    let catId = st.catId;
+    if (!catId) {
+      const cats = S.categorias.filter((c) => c.tipo === st.tipo);
+      catId = (cats.find((c) => norm(c.nombre).startsWith("otros")) || cats[0])?.id || "";
+    }
+    const cat = S.categorias.find((c) => c.id === catId);
+    const fecha = st.dia === "ayer" ? isoDe(new Date(Date.now() - 864e5)) : hoyISO();
+    if (mesDe(fecha) !== mesActual) mesActual = mesDe(fecha);
+    commit((S) => {
+      S.movimientos.push({ id: uid(), fecha, tipo: st.tipo, monto: m, categoriaId: catId, cuenta: st.metodo, recurrencia: "ninguna", nota: st.nota || "" });
+      S.movimientos.sort((a, b) => b.fecha.localeCompare(a.fecha));
+    });
+    dlg.close();
+    toast(`${st.tipo === "ingreso" ? "Ingreso" : "Gasto"} anotado: ${nfMoneda.format(m)}${cat ? ` en ${cat.nombre}` : ""} ✓`);
+  };
+  dlg.showModal();
+  setTimeout(() => frase.focus(), 30);
+}
+
+document.getElementById("fab").onclick = () => formRapido();
+document.addEventListener("keydown", (e) => {
+  if (document.body.classList.contains("sin-sesion") || dlg.open) return;
+  if (e.ctrlKey || e.metaKey || e.altKey || e.target.closest?.("input,textarea,select,[contenteditable]")) return;
+  if (e.key === "n" || e.key === "N" || e.key === "+") { e.preventDefault(); formRapido(); }
+});
+
+
+/* ---- Interactivo: detalle al tocar una categoría, racha, celebración y resumen del mes ---- */
+function verCategoria(id) {
+  const c = S.categorias.find((x) => x.id === id);
+  const tipo = c?.tipo || "gasto";
+  const delMes = movsDelMes(mesActual).filter((m) => m.tipo === tipo);
+  const lista = delMes.filter((m) => m.categoriaId === id).sort((a, b) => b.fecha.localeCompare(a.fecha));
+  const total = lista.reduce((t, m) => t + num(m.monto), 0);
+  const totalTipo = delMes.reduce((t, m) => t + num(m.monto), 0);
+  dlg.innerHTML = `
+    <div class="dlg-cab"><h2>${c ? `${emojiCat(c)} ${esc(c.nombre)}` : "Categoría"}</h2>
+      <p class="sub">${esc(mesNombre(mesActual))} · ${lista.length} movimiento${lista.length === 1 ? "" : "s"} · <b class="num">${esc(money(total))}</b>${totalTipo > 0 ? ` · ${esc(pct(total / totalTipo))} de tus ${tipo === "gasto" ? "gastos" : "ingresos"}` : ""}</p></div>
+    <div class="dlg">
+      ${lista.length ? `<div class="tabla-wrap"><table>
+        <thead><tr><th>Fecha</th><th>Detalle</th><th class="n">Monto</th></tr></thead>
+        <tbody>${lista.map((m) => `<tr><td>${esc(fechaCorta(m.fecha))}</td><td>${esc(m.nota || "—")}${m.cuenta ? ` <span class="sub">· ${esc(m.cuenta)}</span>` : ""}</td><td class="n">${esc(money(num(m.monto)))}</td></tr>`).join("")}</tbody>
+      </table></div>` : `<p class="vacio">Nada en esta categoría este mes.</p>`}
+      <div class="dlg-pie">
+        <button type="button" class="btn" id="vc-filtrar">Ver en Movimientos</button>
+        <button type="button" class="btn pri" id="vc-cerrar">Cerrar</button>
+      </div>
+    </div>`;
+  dlg.querySelector("#vc-cerrar").onclick = () => dlg.close();
+  dlg.querySelector("#vc-filtrar").onclick = () => { dlg.close(); filtros = { texto: "", tipo: "todos", categoria: id }; irA("movimientos"); };
+  dlg.showModal();
+}
+
+/** Días seguidos con al menos un movimiento anotado (si hoy aún no anotas, cuenta hasta ayer). */
+function racha() {
+  const dias = new Set(S.movimientos.map((m) => m.fecha));
+  const hoy = dias.has(hoyISO());
+  const d = new Date();
+  if (!hoy) d.setDate(d.getDate() - 1);
+  let n = 0;
+  while (dias.has(isoDe(d)) && n < 3650) { n++; d.setDate(d.getDate() - 1); }
+  return { n, hoy };
+}
+
+function celebrar(msg, suave = false) {
+  toast(msg);
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const capa = document.createElement("div");
+  capa.className = "confeti";
+  capa.setAttribute("aria-hidden", "true");
+  const colores = ["#8b6cff", "#00c2ff", "#1baf7a", "#eda100", "#e87ba4", "#eb6834"];
+  const cuantos = suave ? 40 : 110;
+  for (let i = 0; i < cuantos; i++) {
+    const p = document.createElement("i");
+    p.style.left = `${Math.random() * 100}%`;
+    p.style.background = colores[i % colores.length];
+    p.style.animationDelay = `${Math.random() * 0.5}s`;
+    p.style.animationDuration = `${1.6 + Math.random() * 1.4}s`;
+    capa.appendChild(p);
+  }
+  document.body.appendChild(capa);
+  setTimeout(() => capa.remove(), 3600);
+}
+
+function abrirResumen() {
+  const st = { ocultar: true };
+  const nombre = `nightcash-${mesActual}.png`;
+  dlg.innerHTML = `
+    <div class="dlg-cab"><h2>Tu resumen de ${esc(mesNombre(mesActual))}</h2>
+      <p class="sub">Una imagen para guardar o subir a tus historias.</p></div>
+    <div class="dlg">
+      <canvas id="res-canvas" class="res-canvas" width="1080" height="1920" role="img" aria-label="Resumen del mes"></canvas>
+      <label class="res-op"><input type="checkbox" id="res-ocultar" checked> Ocultar montos (solo porcentajes)</label>
+      <div class="dlg-pie">
+        <button type="button" class="btn" id="dlg-cancel">Cerrar</button>
+        <button type="button" class="btn" id="res-bajar">Descargar</button>
+        <button type="button" class="btn pri" id="res-compartir">Compartir</button>
+      </div>
+    </div>`;
+  const cv = dlg.querySelector("#res-canvas");
+  const pintar = () => dibujarResumen(cv, st.ocultar);
+  dlg.querySelector("#res-ocultar").onchange = (e) => { st.ocultar = e.target.checked; pintar(); };
+  dlg.querySelector("#dlg-cancel").onclick = () => dlg.close();
+  dlg.querySelector("#res-bajar").onclick = () => cv.toBlob((b) => {
+    const u = URL.createObjectURL(b), a = document.createElement("a");
+    a.href = u; a.download = nombre; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(u), 4000);
+  }, "image/png");
+  dlg.querySelector("#res-compartir").onclick = () => cv.toBlob(async (b) => {
+    const f = new File([b], nombre, { type: "image/png" });
+    if (navigator.canShare && navigator.canShare({ files: [f] })) {
+      try { await navigator.share({ files: [f], title: "Mi mes en NightCash" }); } catch { /* canceló */ }
+    } else toast("Aquí no se puede compartir directo: usa Descargar y súbela a tus historias.");
+  }, "image/png");
+  pintar();
+  dlg.showModal();
+}
+
+if (typeof CanvasRenderingContext2D !== "undefined" && !CanvasRenderingContext2D.prototype.roundRect) {
+  CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h) { this.rect(x, y, w, h); };
+}
+function dibujarResumen(cv, ocultar) {
+  const x = cv.getContext("2d"), W = cv.width, H = cv.height, M = 90;
+  const a = agregados(mesActual), r = racha();
+  const F = (peso, t) => `${peso} ${t}px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif`;
+  const ajustar = (txt, peso, t, max) => { do { x.font = F(peso, t); t -= 4; } while (x.measureText(txt).width > max && t > 20); };
+  const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+
+  const fondo = x.createLinearGradient(0, 0, 0, H);
+  fondo.addColorStop(0, "#0b0918"); fondo.addColorStop(.5, "#1b1247"); fondo.addColorStop(1, "#3a1c78");
+  x.fillStyle = fondo; x.fillRect(0, 0, W, H);
+  const halo = x.createRadialGradient(850, 270, 20, 850, 270, 300);
+  halo.addColorStop(0, "rgba(165,139,255,.5)"); halo.addColorStop(1, "rgba(165,139,255,0)");
+  x.fillStyle = halo; x.fillRect(500, 0, 580, 600);
+  x.fillStyle = "#f1ecff"; x.beginPath(); x.arc(850, 270, 74, 0, Math.PI * 2); x.fill();
+  x.fillStyle = "rgba(255,255,255,.55)";
+  for (let i = 0; i < 40; i++) { const sx = (i * 263) % W, sy = (i * 151) % 700; x.fillRect(sx, sy, 3, 3); }
+
+  x.textBaseline = "alphabetic";
+  x.fillStyle = "#b9a8ff"; x.font = F(800, 38); x.fillText("NIGHTCASH", M, 150);
+  x.fillStyle = "#fff"; x.font = F(800, 92); x.fillText("Mi mes de", M, 430);
+  ajustar(cap(mesNombre(mesActual)), 800, 92, W - 2 * M); x.fillText(cap(mesNombre(mesActual)), M, 535);
+
+  let y = 680;
+  const tarjeta = (alto) => { x.fillStyle = "rgba(255,255,255,.07)"; x.beginPath(); x.roundRect(M - 20, y, W - 2 * M + 40, alto, 36); x.fill(); };
+  tarjeta(300);
+  x.fillStyle = "#cfc6ff"; x.font = F(600, 40);
+  if (a.ingresos > 0) {
+    const ahorro = a.neto / a.ingresos;
+    x.fillText(ahorro >= 0 ? "Ahorré" : "Gasté de más", M + 20, y + 80);
+    x.fillStyle = ahorro >= 0.1 ? "#7ff0c0" : ahorro >= 0 ? "#ffd66b" : "#ff8a8a";
+    x.font = F(800, 130); x.fillText(pct(Math.abs(ahorro)), M + 20, y + 215);
+    x.fillStyle = "#cfc6ff"; x.font = F(500, 36);
+    x.fillText(ahorro >= 0 ? "de lo que gané" : "de lo que gané", M + 20, y + 270);
+  } else {
+    x.fillText("Este mes anoté", M + 20, y + 80);
+    x.fillStyle = "#fff"; x.font = F(800, 110); x.fillText(String(movsDelMes(mesActual).length), M + 20, y + 205);
+    x.fillStyle = "#cfc6ff"; x.font = F(500, 36); x.fillText("movimientos", M + 20, y + 260);
+  }
+  if (!ocultar && a.ingresos > 0) {
+    x.textAlign = "right"; x.fillStyle = "#fff"; x.font = F(600, 36);
+    x.fillText(`Entró ${money0(a.ingresos)}`, W - M, y + 150);
+    x.fillText(`Salió ${money0(a.gastos)}`, W - M, y + 205);
+    x.textAlign = "left";
+  }
+
+  y += 350;
+  const top = a.porCategoria.slice(0, 3);
+  const totalG = a.porCategoria.reduce((t, c) => t + c.total, 0);
+  tarjeta(120 + Math.max(1, top.length) * 150);
+  x.fillStyle = "#cfc6ff"; x.font = F(600, 40); x.fillText("En qué se me fue", M + 20, y + 80);
+  if (!top.length) { x.fillStyle = "#fff"; x.font = F(500, 38); x.fillText("Nada anotado todavía", M + 20, y + 170); }
+  top.forEach((c, i) => {
+    const yy = y + 160 + i * 150, frac = totalG > 0 ? c.total / totalG : 0;
+    x.fillStyle = "#fff"; x.font = F(700, 46);
+    x.fillText(`${emojiCat(cat(c.id) || { nombre: c.nombre })}  ${c.nombre}`, M + 20, yy);
+    x.textAlign = "right"; x.font = F(700, 42);
+    x.fillText(ocultar ? pct(frac) : money0(c.total), W - M - 20, yy); x.textAlign = "left";
+    x.fillStyle = "rgba(255,255,255,.12)"; x.beginPath(); x.roundRect(M + 20, yy + 26, W - 2 * M - 40, 22, 11); x.fill();
+    x.fillStyle = cat(c.id)?.color || "#8b6cff"; x.beginPath(); x.roundRect(M + 20, yy + 26, Math.max(22, (W - 2 * M - 40) * frac), 22, 11); x.fill();
+  });
+
+  y += 120 + Math.max(1, top.length) * 150 + 60;
+  if (r.n >= 2) {
+    x.fillStyle = "#ffd66b"; x.font = F(800, 52); x.fillText(`🔥 ${r.n} días seguidos anotando`, M, y + 40);
+  }
+  x.fillStyle = "rgba(255,255,255,.6)"; x.font = F(600, 34);
+  x.fillText("Hecho con NightCash · finanzas.nightside.vip", M, H - 110);
+}
+
 async function iniciar() {
   aplicarTema();
   const local = ["localhost", "127.0.0.1"].includes(location.hostname);
   if ("serviceWorker" in navigator && (location.protocol === "https:" || local)) {
     navigator.serviceWorker.register("sw.js").catch((e) => console.warn("Sin modo offline:", e));
   }
+  if (PARAMS.has("demo")) return entrarDemo();
   const cache = leerCache();
   if (!sb) return cache ? modoSinRed(cache) : pintarAuth("sin-red");
 
@@ -3475,7 +3904,8 @@ async function iniciar() {
   if (sesion && VIENE_DE_RECUPERAR) return pintarAuth("nueva-clave");
   if (sesion) return entrar(sesion.user);
   if (error && cache && esFalloDeRed(error)) return modoSinRed(cache);
-  pintarAuth("ingresar");
+  if (PARAMS.has("registro")) history.replaceState(null, "", urlApp());
+  pintarAuth(PARAMS.has("registro") ? "registro" : "ingresar");
 }
 
 iniciar();
